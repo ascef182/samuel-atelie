@@ -35,7 +35,9 @@ export function initStage({ reducedMotion, media }) {
   const tileL = $('.tile-l'), tileR = $('.tile-r'), card = $('.text-card');
   const slot = (c) => panel.querySelector('.' + c);
 
-  video.src = media.video;
+  // Sem vídeo, o hero usa só a foto (heroFoto) e a abertura segue igual.
+  const hasVideo = Boolean(media.heroVideo);
+  if (hasVideo) video.src = media.heroVideo; else video.remove();
 
   let H = innerHeight, W = innerWidth, portrait = portraitMQ.matches;
   let tile = { t: 0, r: 0, b: 0, l: 0 };
@@ -179,7 +181,7 @@ export function initStage({ reducedMotion, media }) {
     intro.t0 = performance.now();
     intro.montageT0 = intro.t0 + T.slideA * 1000;
     body.classList.remove('pre');
-    video.play().catch(() => {});
+    if (hasVideo) video.play().catch(() => {});
   }
 
   function finishIntro() {
@@ -229,10 +231,15 @@ export function initStage({ reducedMotion, media }) {
     body.classList.remove('pre');
     intro.started = true;
     intro.montageT0 = performance.now();
-    video.addEventListener('loadedmetadata', () => { video.currentTime = Math.max(0, video.duration - 0.05); }, { once: true });
-  } else {
+    if (hasVideo) video.addEventListener('loadedmetadata', () => { video.currentTime = Math.max(0, video.duration - 0.05); }, { once: true });
+  } else if (hasVideo) {
     const failsafe = setTimeout(start, 2500);
     video.addEventListener('canplay', () => { clearTimeout(failsafe); start(); }, { once: true });
+  } else {
+    const img = new Image();
+    const failsafe = setTimeout(start, 2500);
+    img.onload = img.onerror = () => { clearTimeout(failsafe); start(); };
+    img.src = media.heroFoto;
   }
 
   const hash = location.hash;

@@ -35,10 +35,10 @@ export function renderModels(container, products, onSelect) {
     }
 
     const info = h('div', 'model-info');
-    info.append(h('span', 'model-name', p.nome), h('span', 'model-price', formatPrice(p.preco)));
+    info.append(h('span', 'model-name', p.nome), h('span', 'model-price', formatPrice(p.preco, { aPartirDe: p.aPartirDe })));
     card.append(photo, info);
     if (p.descricao) card.append(h('p', 'model-desc', p.descricao));
-    card.append(h('span', 'model-cta', 'PERSONALIZAR →'));
+    card.append(h('span', 'model-cta', p.cta || 'PERSONALIZAR →'));
     card.addEventListener('click', () => onSelect(p, card));
     return card;
   }));
@@ -48,11 +48,16 @@ const GROUPS = [['aroma', 'aromas'], ['cor', 'cores'], ['tamanho', 'tamanhos']];
 
 export function openCustomizer(dialog, product, options, shop, returnFocus) {
   dialog.querySelector('.pz-title').textContent = product.nome;
-  dialog.querySelector('.pz-price').textContent = formatPrice(product.preco);
+  dialog.querySelector('.pz-price').textContent = formatPrice(product.preco, { aPartirDe: product.aPartirDe });
+  const personalizavel = product.personalizavel !== false;
+  const form = dialog.querySelector('.pz');
+  form.classList.toggle('pz-opts-hidden', !personalizavel);
+  dialog.querySelector('.pz-kicker').textContent = personalizavel ? 'PERSONALIZAR' : 'SOB ENCOMENDA';
+  dialog.querySelector('.pz-msg-label').textContent = personalizavel ? 'Mensagem na peça (opcional)' : 'Conte o que você imaginou (opcional)';
 
   for (const [name, key] of GROUPS) {
     const box = dialog.querySelector(`.pz-opts[data-group="${name}"]`);
-    box.replaceChildren(...options[key].map((value, i) => {
+    box.replaceChildren(...(personalizavel ? options[key] : []).map((value, i) => {
       const label = h('label');
       const input = h('input');
       input.type = 'radio'; input.name = name; input.value = value; input.checked = i === 0;

@@ -1,6 +1,6 @@
 # Samuel Atelie — site
 
-Site de uma página: abertura animada, "Nossa luz", vitrine de modelos e pedido personalizado pelo WhatsApp. O site não tem carrinho nem pagamento e não guarda dados de ninguém.
+Site de uma página: abertura animada, "O ateliê", vitrine de modelos e pedido personalizado pelo WhatsApp. O site não tem carrinho nem pagamento e não guarda dados de ninguém.
 
 ## Ver no computador
 
@@ -29,5 +29,8 @@ Os textos estão em `index.html`. As medidas e os tempos da animação seguem `d
 - [ ] Fotos, nomes, descrições e preços dos modelos
 - [ ] Aromas, cores e tamanhos reais
 - [ ] Prazo de produção
-- [ ] Grafia do nome: "Samuel Atelie" ou "Samuel Ateliê"
+- [x] Grafia do nome: "Samuel Ateliê"
+- [ ] Texto da "Nossa história". Até ele chegar, "CONHEÇA NOSSA HISTÓRIA" leva ao contato.
+- [ ] Fotos com direção de arte padronizada (mesmo fundo, luz e enquadramento), sem alterar a peça
+- [ ] Catálogo: hoje lista principalmente velas, mas as fotos recebidas são de resina (abridores, bandejas, porta-joias, mesa com flores, peça sacra)
 - [ ] Peças com epóxi: se a resina fica perto da chama, confirmar com o fornecedor que é segura para isso. Resina comum pode amolecer, soltar fumaça ou pegar fogo.

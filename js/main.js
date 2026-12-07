@@ -4,6 +4,16 @@ import { renderModels, openCustomizer } from './catalog.js';
 import { buildWhatsAppUrl } from './order.js';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Mídia de cada lugar (js/data.js): texto = foto própria; objeto = recorte provisório.
+for (const el of document.querySelectorAll('[data-media]')) {
+  const m = MEDIA[el.dataset.media];
+  if (!m) continue;
+  const { src, size = 'cover', pos = 'center' } = typeof m === 'string' ? { src: m } : m;
+  el.style.backgroundImage = `url("${src.replace(/["\\\n]/g, encodeURIComponent)}")`;
+  el.style.backgroundSize = size;
+  el.style.backgroundPosition = pos;
+}
+
 // A vitrine é montada antes do palco, para que as medidas de rolagem já incluam os cartões.
 const dialog = document.querySelector('#personalizar');
 renderModels(document.querySelector('.models-grid'), PRODUCTS, (p, card) => openCustomizer(dialog, p, OPTIONS, SHOP, card));
@@ -12,6 +22,10 @@ renderModels(document.querySelector('.models-grid'), PRODUCTS, (p, card) => open
 const whats = document.querySelector('.f-whats'), insta = document.querySelector('.f-insta');
 const whatsUrl = buildWhatsAppUrl(SHOP.whatsapp, `Olá! Vim pelo site da ${SHOP.name}.`);
 if (whatsUrl) whats.href = whatsUrl; else whats.hidden = true;
+const finalCta = document.querySelector('.tb-whats');
+const finalUrl = buildWhatsAppUrl(SHOP.whatsapp, `Olá! Vim pelo site da ${SHOP.name} e quero criar algo especial.`);
+if (finalUrl) finalCta.href = finalUrl;
+else { finalCta.setAttribute('aria-disabled', 'true'); finalCta.firstChild.textContent = 'WHATSAPP EM BREVE '; }
 if (SHOP.instagram) insta.href = `https://instagram.com/${encodeURIComponent(SHOP.instagram.replace(/^@/, ''))}`; else insta.hidden = true;
 document.querySelector('.f-pending').hidden = Boolean(whatsUrl && SHOP.instagram);
 if (SHOP.prazo) document.querySelector('.f-prazo').textContent = SHOP.prazo;

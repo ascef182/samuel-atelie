@@ -20,7 +20,7 @@ test('normalizePhone remove zeros de prefixo', () => {
 test('buildOrderMessage com e sem mensagem', () => {
   const base = { produto: 'Vela Âmbar', aroma: 'Baunilha', cor: 'Âmbar', tamanho: 'Média' };
   assert.equal(buildOrderMessage(base),
-    'Olá! Quero encomendar uma peça da Samuel Atelie.\n\nModelo: Vela Âmbar\nAroma: Baunilha\nCor: Âmbar\nTamanho: Média');
+    'Olá! Quero encomendar uma peça da Samuel Ateliê.\n\nModelo: Vela Âmbar\nAroma: Baunilha\nCor: Âmbar\nTamanho: Média');
   assert.equal(buildOrderMessage({ ...base, mensagem: '  Para você ✨  ' }).split('\n').at(-1), 'Mensagem na peça: "Para você ✨"');
   assert.equal(buildOrderMessage({ ...base, mensagem: '   ' }).includes('Mensagem'), false);
   assert.equal(buildOrderMessage({ ...base, mensagem: 'x'.repeat(300) }).split('"')[1].length, MAX_MENSAGEM);
@@ -31,4 +31,18 @@ test('buildWhatsAppUrl', () => {
   assert.ok(url.startsWith('https://wa.me/5511987654321?text='));
   assert.equal(new URL(url).searchParams.get('text'), text);
   assert.equal(buildWhatsAppUrl('', text), null);
+});
+
+test('formatPrice com "a partir de"', () => {
+  assert.equal(formatPrice(89, { aPartirDe: true }), 'A partir de R$\u00a089,00');
+  assert.equal(formatPrice(null, { aPartirDe: true }), 'Sob consulta');
+});
+test('buildOrderMessage omite campos vazios', () => {
+  assert.equal(buildOrderMessage({ produto: 'Kit', aroma: 'Lavanda', cor: '', tamanho: 'Média' }),
+    'Olá! Quero encomendar uma peça da Samuel Ateliê.\n\nModelo: Kit\nAroma: Lavanda\nTamanho: Média');
+});
+test('buildOrderMessage de peça não personalizável', () => {
+  assert.equal(buildOrderMessage({ produto: 'Peças artesanais', mensagem: ' Um vaso azul ' }),
+    'Olá! Tenho interesse em: Peças artesanais.\n\nO que imaginei: "Um vaso azul"');
+  assert.equal(buildOrderMessage({ produto: 'Peças artesanais' }), 'Olá! Tenho interesse em: Peças artesanais.');
 });
