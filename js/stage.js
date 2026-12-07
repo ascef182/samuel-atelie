@@ -37,7 +37,11 @@ export function initStage({ reducedMotion, media }) {
 
   // Sem vídeo, o hero usa só a foto (heroFoto) e a abertura segue igual.
   const hasVideo = Boolean(media.heroVideo);
-  if (hasVideo) video.src = media.heroVideo; else video.remove();
+  if (hasVideo) {
+    // O Safari do iPhone só toca sozinho vídeo mudo e em linha; o atributo nem sempre basta quando o src vem por script.
+    video.muted = true; video.defaultMuted = true; video.playsInline = true;
+    video.src = media.heroVideo;
+  } else video.remove();
 
   let H = innerHeight, W = innerWidth, portrait = portraitMQ.matches;
   let tile = { t: 0, r: 0, b: 0, l: 0 };
@@ -49,7 +53,8 @@ export function initStage({ reducedMotion, media }) {
 
   let lenis = null;
   if (!reducedMotion && window.Lenis) {
-    lenis = new window.Lenis({ lerp: 0.06, smoothWheel: true, syncTouch: true, syncTouchLerp: 0.06 });
+    // Só a roda do mouse é suavizada; no toque o celular rola do jeito nativo (syncTouch trava no iPhone).
+    lenis = new window.Lenis({ lerp: 0.06, smoothWheel: true, syncTouch: false });
     lenis.stop();
   }
   const scrollY = () => (lenis ? lenis.scroll : window.scrollY);
@@ -248,6 +253,9 @@ export function initStage({ reducedMotion, media }) {
     img.onload = img.onerror = () => { clearTimeout(failsafe); start(); };
     img.src = media.heroFoto;
   }
+
+  // No celular, tocar na tela durante a abertura termina a animação e libera a rolagem.
+  addEventListener('touchstart', () => { if (!intro.done) finishIntro(); }, { once: true, passive: true });
 
   const hash = location.hash;
   if (['#modelos', '#contato', '#historia'].includes(hash)) {
