@@ -196,7 +196,7 @@ legend { font-weight: 500; font-size: 12px; letter-spacing: .08em; margin-bottom
 @media (max-aspect-ratio: 1/1) {
   #nav { height: calc(60 * var(--u)); }
   .nav-links { display: none; }
-  .logo { left: calc(20 * var(--u)); top: calc(22 * var(--u)); font-size: max(14px, calc(19 * var(--u))); min-height: 0; }
+  .logo { left: calc(20 * var(--u)); top: calc(22 * var(--u)); font-size: max(14px, calc(19 * var(--u))); }
   .menu-btn { right: calc(20 * var(--u)); top: calc(20 * var(--u)); width: calc(30 * var(--u)); }
   .hairline { left: calc(20 * var(--u)); right: calc(20 * var(--u)); top: calc(58 * var(--u)); }
   .menu-panel { right: calc(20 * var(--u)); top: calc(66 * var(--u)); }
