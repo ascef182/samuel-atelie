@@ -152,11 +152,11 @@ body:not(.ready) .title-block { visibility: hidden; }
 .model-ph { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(closest-side at 50% 55%, rgb(var(--amber-rgb) / .35), transparent 70%), var(--ph); color: var(--amber); }
 .model-ph svg { width: 48px; height: 48px; fill: currentColor; }
 .model-tag { position: absolute; left: 12px; bottom: 12px; font-size: 11px; letter-spacing: .08em; color: rgb(var(--cream-rgb) / .8); }
-.model-info { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 14px; }
+.model-info { display: flex; flex-direction: column; gap: 4px; margin-top: 14px; }
 .model-name { font-family: var(--serif); font-weight: 400; font-size: max(21px, calc(26 * var(--u))); line-height: 1.15; }
-.model-price { font-size: 13px; white-space: nowrap; }
+.model-price { font-size: 12px; letter-spacing: .06em; color: var(--copper); white-space: nowrap; }
 .model-desc { margin-top: 6px; font-size: 13px; line-height: 1.5; color: rgb(var(--ink-rgb) / .7); }
-.model-cta { margin-top: 10px; font-weight: 500; font-size: 12px; letter-spacing: .24em; }
+.model-cta { margin-top: auto; padding-top: 12px; font-weight: 500; font-size: 12px; letter-spacing: .24em; }
 
 /* ---------- Blocos de texto (Personalização e Chamada final) ---------- */
 .text-block { position: relative; z-index: 1; padding: calc(96 * var(--u)) calc(24 * var(--u)); background: var(--cream); border-top: 1px solid rgb(var(--ink-rgb) / .15); scroll-margin-top: calc(72 * var(--u)); }
@@ -240,6 +240,9 @@ legend { font-weight: 500; font-size: 12px; letter-spacing: .08em; margin-bottom
 .f-mark svg { display: block; width: 100%; height: auto; fill: currentColor; }
 .f-bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 20px; border-top: 1px solid rgb(var(--cream-rgb) / .14); }
 .f-copy { font-size: 12px; color: rgb(var(--cream-rgb) / .6); }
+.f-credit { font-size: 12px; color: rgb(var(--cream-rgb) / .6); }
+.f-credit a { color: rgb(var(--cream-rgb) / .85); text-decoration: underline; text-underline-offset: 3px; transition: color .3s; }
+.f-credit a:hover, .f-credit a:focus-visible { color: var(--amber); }
 .f-up { font-size: 12px; letter-spacing: .08em; color: rgb(var(--cream-rgb) / .75); transition: color .3s; }
 .f-up:hover, .f-up:focus-visible { color: var(--amber); }
 @media (max-width: 1100px) {
@@ -299,7 +302,6 @@ legend { font-weight: 500; font-size: 12px; letter-spacing: .08em; margin-bottom
   .models { padding: calc(88 * var(--u)) calc(16 * var(--u)) calc(64 * var(--u)); }
   .models-head h2 { font-size: calc(56 * var(--u)); white-space: normal; }
   .models-head h2 b { display: block; }
-  .model-info { flex-direction: column; gap: 4px; }
   .models-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 24px 12px; }
   .cta-final { grid-template-columns: 1fr; gap: 56px; padding: 80px 24px 88px; }
   .cf-photo { justify-self: center; max-width: 280px; }

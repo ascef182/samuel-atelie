@@ -27,7 +27,10 @@ const finalUrl = buildWhatsAppUrl(SHOP.whatsapp, `Olá! Vim pelo site da ${SHOP.
 if (finalUrl) finalCta.href = finalUrl;
 else { finalCta.setAttribute('aria-disabled', 'true'); finalCta.firstChild.textContent = 'WHATSAPP EM BREVE '; }
 if (SHOP.instagram) insta.href = `https://instagram.com/${encodeURIComponent(SHOP.instagram.replace(/^@/, ''))}`; else insta.hidden = true;
-document.querySelector('.f-pending').hidden = Boolean(whatsUrl && SHOP.instagram);
+const pending = document.querySelector('.f-pending');
+const faltam = [!whatsUrl && 'WhatsApp', !SHOP.instagram && 'Instagram'].filter(Boolean);
+pending.hidden = !faltam.length;
+if (faltam.length) pending.textContent = `${faltam.join(' e ')} em breve.`;
 if (SHOP.prazo) document.querySelector('.f-prazo').textContent = SHOP.prazo;
 document.querySelector('.f-year').textContent = String(new Date().getFullYear());
 
@@ -49,8 +52,7 @@ document.addEventListener('click', (e) => {
   e.preventDefault();
   closeMenu();
   const hash = a.classList.contains('explore') ? '#explorar' : a.getAttribute('href');
-  stage.scrollTo(hash);
-  if (hash !== '#explorar') history.replaceState(null, '', hash);
+  stage.scrollTo(hash); // sem gravar no endereço: o reload volta ao topo
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
 

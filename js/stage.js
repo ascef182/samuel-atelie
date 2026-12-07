@@ -246,6 +246,8 @@ export function initStage({ reducedMotion, media }) {
   if (['#modelos', '#contato', '#historia'].includes(hash)) {
     finishIntro();
     requestAnimationFrame(() => scrollTo(hash, { immediate: true }));
+    // Link compartilhado abre na seção; limpa o endereço para o reload não voltar a ela.
+    history.replaceState(null, '', location.pathname + location.search);
   } else {
     window.scrollTo(0, 0);
   }

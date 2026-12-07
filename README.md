@@ -33,13 +33,14 @@ Os textos estão em `index.html`. As medidas e os tempos da animação seguem `d
 ## Pendências
 
 - [ ] **Vídeo e foto da abertura.** Ainda são do design original e **mostram "LUMEN & WICK" no rótulo da vela**. Não publicar o site antes de trocá-los. (O cartão de fotos e o painel já usam as peças e a logo.)
-- [ ] Número do WhatsApp e Instagram
+- [x] Número do WhatsApp
+- [ ] Instagram: o endereço do perfil (`SHOP.instagram` em `js/data.js`, sem @). Hoje o rodapé mostra "Instagram em breve."
 - [ ] Opções reais de vela (aromas, cores, tamanhos) e de resina (cores, flores, folha de ouro, tamanhos)
 - [ ] Prazo de produção
 - [x] Grafia do nome: "Samuel Ateliê"
 - [ ] Texto da "Nossa história". Até ele chegar, "CONHEÇA NOSSA HISTÓRIA" leva ao contato.
 - [x] Fotos dos modelos com direção de arte padronizada (`assets/img/`, 720×900, geradas a partir de `fotos/`)
 - [ ] Conferir se cada foto padronizada mostra a peça exatamente como ela é
-- [ ] Nomes, descrições e preços das 14 peças (hoje provisórios, todas "Sob consulta")
+- [ ] Conferir nomes e descrições das 24 peças e definir os preços (hoje todas "Sob consulta")
 - [ ] Fotos de velas (o catálogo atual não tem velas personalizáveis, só a vela sacra)
 - [ ] Peças com epóxi: se a resina fica perto da chama, confirmar com o fornecedor que é segura para isso. Resina comum pode amolecer, soltar fumaça ou pegar fogo.

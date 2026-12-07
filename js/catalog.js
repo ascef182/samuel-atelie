@@ -53,7 +53,7 @@ export function openCustomizer(dialog, product, options, shop, returnFocus) {
   const form = dialog.querySelector('.pz');
   form.classList.toggle('pz-opts-hidden', !personalizavel);
   dialog.classList.toggle('has-preview', personalizavel);
-  dialog.querySelector('.pz-kicker').textContent = personalizavel ? 'PERSONALIZAR' : 'SOB ENCOMENDA';
+  dialog.querySelector('.pz-kicker').textContent = 'PERSONALIZAR';
   dialog.querySelector('.pz-msg-label').textContent = personalizavel ? 'Mensagem na peça (opcional)' : 'Conte o que você imaginou (opcional)';
 
   dialog.querySelector('.pz-fields').replaceChildren(...groups.map((g) => {
