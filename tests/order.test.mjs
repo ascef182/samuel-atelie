@@ -13,6 +13,10 @@ test('normalizePhone', () => {
   assert.equal(normalizePhone(''), '');
   assert.equal(normalizePhone('123'), '');
 });
+test('normalizePhone remove zeros de prefixo', () => {
+  assert.equal(normalizePhone('011 98765-4321'), '5511987654321');
+  assert.equal(normalizePhone('0055 11 98765-4321'), '5511987654321');
+});
 test('buildOrderMessage com e sem mensagem', () => {
   const base = { produto: 'Vela Âmbar', aroma: 'Baunilha', cor: 'Âmbar', tamanho: 'Média' };
   assert.equal(buildOrderMessage(base),

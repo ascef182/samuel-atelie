@@ -10,7 +10,7 @@ export function formatPrice(preco) {
 }
 
 export function normalizePhone(raw) {
-  const digits = String(raw ?? '').replace(/\D/g, '');
+  const digits = String(raw ?? '').replace(/\D/g, '').replace(/^0+/, ''); // 011…, 0055…
   if (digits.length === 10 || digits.length === 11) return '55' + digits;
   if (digits.length >= 12 && digits.length <= 15) return digits;
   return '';

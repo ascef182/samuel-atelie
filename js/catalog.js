@@ -87,7 +87,8 @@ export function openCustomizer(dialog, product, options, shop, returnFocus) {
   dialog.querySelector('.pz').onchange = update;
   update();
 
-  dialog.onclick = (e) => { if (e.target === dialog) dialog.close(); };
+  dialog.onclick = (e) => { if (e.target === dialog || e.target.closest('.pz-close')) dialog.close(); };
+  dialog.querySelector('.pz').onsubmit = (e) => e.preventDefault(); // Enter numa opção não fecha o diálogo
   dialog.onclose = () => returnFocus?.focus();
   dialog.showModal();
 }

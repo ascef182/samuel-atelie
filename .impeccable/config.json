@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-07T14:03:21.670Z",
+        "reason": "user asked to copy the reference design 1:1 with her brand (2026-12-07); reference specifies Inter"
+      },
+      {
+        "rule": "overused-font",
+        "value": "fraunces",
+        "createdAt": "2026-12-07T14:03:21.690Z",
+        "reason": "user asked to copy the reference design 1:1 with her brand (2026-12-07); reference specifies Fraunces"
+      }
+    ]
+  }
+}

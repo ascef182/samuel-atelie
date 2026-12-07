@@ -57,6 +57,7 @@ export function initStage({ reducedMotion, media }) {
 
   function measure() {
     H = innerHeight; W = innerWidth; portrait = portraitMQ.matches;
+    root.style.setProperty('--vh', `${H / 100}px`);
     track.style.height = `${H + 0.91 * H}px`;
     const tw = portrait ? 0.5 * W : 0.183 * W, th = portrait ? 0.32 * H : 0.36 * H;
     const cx = 0.5 * W, cy = 0.6 * H;
@@ -242,8 +243,20 @@ export function initStage({ reducedMotion, media }) {
     window.scrollTo(0, 0);
   }
 
+  // #stage corta o excesso, mas o navegador ainda o rola ao focar algo fora da tela.
+  stage.addEventListener('scroll', () => { stage.scrollTop = 0; stage.scrollLeft = 0; });
+  // Teclado: focar algo do painel leva a página até a grade, onde tudo está visível.
+  panel.addEventListener('focusin', () => {
+    if (scrollY() < 0.91 * H - 1) scrollTo('#historia', { immediate: true });
+  });
+
+  // Só remede quando a largura muda ou a altura muda de verdade: no celular, a barra
+  // do navegador muda innerHeight em ~100px e remedir faria a página pular.
+  let lastW = W, lastH = H;
   let pending = false;
   const onResize = () => {
+    if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 160) return;
+    lastW = innerWidth; lastH = innerHeight;
     if (pending) return;
     pending = true;
     requestAnimationFrame(() => {
