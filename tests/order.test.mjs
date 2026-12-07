@@ -1,0 +1,30 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { formatPrice, normalizePhone, buildOrderMessage, buildWhatsAppUrl, MAX_MENSAGEM } from '../js/order.js';
+
+test('formatPrice', () => {
+  assert.equal(formatPrice(89), 'R$ 89,00');
+  assert.equal(formatPrice(1250.5), 'R$ 1.250,50');
+  assert.equal(formatPrice(null), 'Sob consulta');
+  assert.equal(formatPrice(undefined), 'Sob consulta');
+});
+test('normalizePhone', () => {
+  assert.equal(normalizePhone('+55 (11) 98765-4321'), '5511987654321');
+  assert.equal(normalizePhone('11 98765-4321'), '5511987654321');
+  assert.equal(normalizePhone(''), '');
+  assert.equal(normalizePhone('123'), '');
+});
+test('buildOrderMessage com e sem mensagem', () => {
+  const base = { produto: 'Vela Âmbar', aroma: 'Baunilha', cor: 'Âmbar', tamanho: 'Média' };
+  assert.equal(buildOrderMessage(base),
+    'Olá! Quero encomendar uma peça da Samuel Atelie.\n\nModelo: Vela Âmbar\nAroma: Baunilha\nCor: Âmbar\nTamanho: Média');
+  assert.equal(buildOrderMessage({ ...base, mensagem: '  Para você ✨  ' }).split('\n').at(-1), 'Mensagem na peça: "Para você ✨"');
+  assert.equal(buildOrderMessage({ ...base, mensagem: '   ' }).includes('Mensagem'), false);
+  assert.equal(buildOrderMessage({ ...base, mensagem: 'x'.repeat(300) }).split('"')[1].length, MAX_MENSAGEM);
+});
+test('buildWhatsAppUrl', () => {
+  const text = 'Olá & #1\nção ✨';
+  const url = buildWhatsAppUrl('+55 11 98765-4321', text);
+  assert.ok(url.startsWith('https://wa.me/5511987654321?text='));
+  assert.equal(new URL(url).searchParams.get('text'), text);
+  assert.equal(buildWhatsAppUrl('', text), null);
+});
