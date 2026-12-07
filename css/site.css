@@ -244,6 +244,8 @@ legend { font-weight: 500; font-size: 12px; letter-spacing: .08em; margin-bottom
 .f-mark svg { display: block; width: 100%; height: auto; fill: currentColor; }
 .f-bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 20px; border-top: 1px solid rgb(var(--cream-rgb) / .14); }
 .f-copy { font-size: 12px; color: rgb(var(--cream-rgb) / .6); }
+.f-end { display: flex; align-items: center; gap: 24px; }
+.f-end .f-credit { padding-right: 24px; border-right: 1px solid rgb(var(--cream-rgb) / .2); }
 .f-credit { font-size: 12px; color: rgb(var(--cream-rgb) / .6); }
 .f-credit a { color: rgb(var(--cream-rgb) / .85); text-decoration: underline; text-underline-offset: 3px; transition: color .3s; }
 .f-credit a:hover, .f-credit a:focus-visible { color: var(--amber); }
