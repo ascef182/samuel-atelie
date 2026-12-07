@@ -189,11 +189,27 @@ export function initStage({ reducedMotion, media }) {
     if (hasVideo) playVideo();
   }
 
-  // Se a abertura começou antes do vídeo carregar (rede lenta), tenta de novo quando ele chegar.
+  // Se o vídeo não toca (iPhone em economia de bateria bloqueia vídeo automático), ele some e
+  // fica a foto da vela acesa que está por baixo, em vez de congelar no primeiro quadro.
+  const poster = $('.vid .poster');
+  if (hasVideo && media.heroFinal) new Image().src = media.heroFinal; // já carregada se precisar
+
+  function showPoster() {
+    if (video.ended || video.style.opacity === '0') return;
+    video.pause();
+    if (media.heroFinal) poster.style.backgroundImage = `url("${media.heroFinal}")`;
+    video.style.transition = 'opacity 1.2s';
+    video.style.opacity = '0';
+  }
+
   function playVideo() {
     video.play().catch(() => {
-      if (video.readyState < 3) video.addEventListener('canplay', () => video.play().catch(() => {}), { once: true });
+      // Rede lenta: o vídeo ainda não carregou; tenta de novo quando chegar.
+      if (video.readyState < 3) video.addEventListener('canplay', () => video.play().catch(showPoster), { once: true });
+      else showPoster();
     });
+    // Rede é lenta demais ou o navegador segurou o play sem avisar: depois de 3 s parado, mostra a foto.
+    setTimeout(() => { if (video.currentTime < 0.2) showPoster(); }, 3000);
   }
 
   function finishIntro() {
