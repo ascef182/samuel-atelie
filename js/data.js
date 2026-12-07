@@ -79,5 +79,5 @@ export const MEDIA = {
   cartao2: 'assets/img/bandeja-azul.jpg',
   cartao3: 'assets/img/tampo-floral.jpg',
   painelGrande: { src: 'assets/logo/logo-original.jpg', size: 'cover', pos: '50% 50%' }, // a arte original da logo
-  painelPequeno: { src: 'assets/img/bandeja-toucador.jpg', size: 'cover', pos: '50% 62%' },
+  painelPequeno: { src: 'assets/img/vaso-rosto-lotus.jpg', size: 'cover', pos: '50% 66%' },
 };
