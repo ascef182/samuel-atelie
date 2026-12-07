@@ -181,7 +181,14 @@ export function initStage({ reducedMotion, media }) {
     intro.t0 = performance.now();
     intro.montageT0 = intro.t0 + T.slideA * 1000;
     body.classList.remove('pre');
-    if (hasVideo) video.play().catch(() => {});
+    if (hasVideo) playVideo();
+  }
+
+  // Se a abertura começou antes do vídeo carregar (rede lenta), tenta de novo quando ele chegar.
+  function playVideo() {
+    video.play().catch(() => {
+      if (video.readyState < 3) video.addEventListener('canplay', () => video.play().catch(() => {}), { once: true });
+    });
   }
 
   function finishIntro() {

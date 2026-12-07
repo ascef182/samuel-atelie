@@ -76,17 +76,12 @@ export const PRODUCTS = [
 ];
 
 // Fotos e vídeo de cada lugar do site. Para usar uma foto sua, troque o valor por um caminho,
-// por exemplo cartao1: 'assets/img/cartao-1.jpg'. Formatos no README.
+// por exemplo cartao1: 'assets/img/cartao-1.jpg'. Formatos em docs/como-editar.md.
 // PROVISÓRIO: o vídeo e a foto da abertura ainda são do design original (mostram outra marca
 // no rótulo da vela). Trocar antes de publicar.
-const img = (file, w) =>
-  `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(
-    `https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/${file}`
-  )}&w=${w}&q=85`;
-
 export const MEDIA = {
-  heroVideo: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261129_074232_e46c42af-f698-4426-8a68-ef2865859682.mp4', // ou null: o hero usa só a foto
-  heroFoto: img('hf_20261129_074107_a654ec59-243b-4b13-8c7c-b5b5494e3a9b.png', 1600),
+  heroVideo: 'assets/video/hero.mp4', // ou null: o hero usa só a foto
+  heroFoto: 'assets/img/hero-foto.jpg',
   cartao1: 'assets/img/quadro-bodas.jpg',
   cartao2: 'assets/img/bandeja-azul.jpg',
   cartao3: 'assets/img/tampo-floral.jpg',
