@@ -82,6 +82,7 @@ export const PRODUCTS = [
 export const MEDIA = {
   heroVideo: 'assets/video/hero.mp4', // ou null: o hero usa só a foto
   heroFoto: 'assets/img/hero-foto.jpg',
+  heroAnim: 'assets/video/hero.webp', // o mesmo vídeo como imagem animada: o iPhone em economia de bateria bloqueia vídeo, não imagem
   heroFinal: 'assets/img/hero-vela.jpg', // último quadro do vídeo: aparece se o celular não deixar o vídeo tocar
   cartao1: 'assets/img/quadro-bodas.jpg',
   cartao2: 'assets/img/bandeja-azul.jpg',

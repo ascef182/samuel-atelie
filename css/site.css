@@ -53,7 +53,7 @@ svg { display: block; }
 .caption { position: absolute; left: 0; right: 0; top: 80.6%; text-align: center; font-weight: 300; font-size: max(11px, calc(13 * var(--u))); color: rgb(var(--ink-rgb) / .72); letter-spacing: .01em; }
 
 .vid { position: absolute; inset: 0; background: var(--stage); clip-path: inset(var(--ct) var(--cr) var(--cb) var(--cl) round var(--cr0)); }
-.vid .poster, .vid video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.vid .poster, .vid video, .vid .hero-anim { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .vid .poster { background-position: center; background-size: cover; background-repeat: no-repeat; }
 .vid::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgb(var(--stage-rgb) / .35), transparent 30%, transparent 62%, rgb(var(--stage-rgb) / .35)); opacity: var(--grow, 0); }
 
@@ -267,7 +267,7 @@ legend { font-weight: 500; font-size: 12px; letter-spacing: .08em; margin-bottom
 
   .glow { width: calc(420 * var(--u)); }
   .caption { top: 77%; }
-  .vid .poster, .vid video { left: 50%; top: 44%; width: min(260vw, 150vh); height: auto; aspect-ratio: 1276 / 720; transform: translate(-50%, -50%);
+  .vid .poster, .vid video, .vid .hero-anim { left: 50%; top: 44%; width: min(260vw, 150vh); height: auto; aspect-ratio: 1276 / 720; transform: translate(-50%, -50%);
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent); }
 
   .title-slot-hero, .title-slot-loader, .title-block { left: 50%; top: 12.2%; transform: translateX(-50%); text-align: center; }

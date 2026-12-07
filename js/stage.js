@@ -195,11 +195,20 @@ export function initStage({ reducedMotion, media }) {
   if (hasVideo && media.heroFinal) new Image().src = media.heroFinal; // já carregada se precisar
 
   function showPoster() {
-    if (video.ended || video.style.opacity === '0') return;
+    if (video.ended || video.dataset.fallback) return;
+    video.dataset.fallback = '1';
     video.pause();
     if (media.heroFinal) poster.style.backgroundImage = `url("${media.heroFinal}")`;
-    video.style.transition = 'opacity 1.2s';
-    video.style.opacity = '0';
+    const hide = () => { video.style.transition = 'opacity .4s'; video.style.opacity = '0'; };
+    if (!media.heroAnim) return hide();
+    // Toca a mesma abertura como imagem animada (uma vez só); se não chegar em 4 s, fica a vela.
+    const anim = new Image();
+    anim.className = 'hero-anim';
+    anim.alt = '';
+    const giveUp = setTimeout(hide, 4000);
+    anim.onload = () => { clearTimeout(giveUp); video.after(anim); hide(); };
+    anim.onerror = () => { clearTimeout(giveUp); hide(); };
+    anim.src = media.heroAnim;
   }
 
   function playVideo() {
