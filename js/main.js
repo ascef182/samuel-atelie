@@ -1,7 +1,22 @@
-import { MEDIA } from './data.js';
+import { MEDIA, PRODUCTS, OPTIONS, SHOP } from './data.js';
 import { initStage } from './stage.js';
+import { renderModels, openCustomizer } from './catalog.js';
+import { buildWhatsAppUrl } from './order.js';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// A vitrine é montada antes do palco, para que as medidas de rolagem já incluam os cartões.
+const dialog = document.querySelector('#personalizar');
+renderModels(document.querySelector('.models-grid'), PRODUCTS, (p, card) => openCustomizer(dialog, p, OPTIONS, SHOP, card));
+
+// Rodapé: links somem enquanto os dados não forem preenchidos.
+const whats = document.querySelector('.f-whats'), insta = document.querySelector('.f-insta');
+const whatsUrl = buildWhatsAppUrl(SHOP.whatsapp, `Olá! Vim pelo site da ${SHOP.name}.`);
+if (whatsUrl) whats.href = whatsUrl; else whats.hidden = true;
+if (SHOP.instagram) insta.href = `https://instagram.com/${encodeURIComponent(SHOP.instagram.replace(/^@/, ''))}`; else insta.hidden = true;
+document.querySelector('.f-pending').hidden = Boolean(whatsUrl && SHOP.instagram);
+if (SHOP.prazo) document.querySelector('.f-prazo').textContent = SHOP.prazo;
+document.querySelector('.f-year').textContent = String(new Date().getFullYear());
+
 const stage = initStage({ reducedMotion, media: MEDIA });
 
 // Links internos usam a rolagem do palco (termina a abertura se ainda estiver rodando).
@@ -15,6 +30,7 @@ menuBtn.addEventListener('click', () => {
 });
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href^="#"]');
+  if (a && a.closest('dialog')) return;
   if (!a) { if (!e.target.closest('.menu-btn, #menu-panel')) closeMenu(); return; }
   e.preventDefault();
   closeMenu();
