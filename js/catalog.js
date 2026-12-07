@@ -9,11 +9,11 @@ const h = (tag, cls, text) => {
   return el;
 };
 
-function flameSvg() {
+function monoSvg() {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('aria-hidden', 'true');
   const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-  use.setAttribute('href', '#flame');
+  use.setAttribute('href', '#mono');
   svg.append(use);
   return svg;
 }
@@ -31,7 +31,7 @@ export function renderModels(container, products, onSelect) {
       photo.append(img);
     } else {
       const ph = h('div', 'model-ph');
-      ph.append(flameSvg(), h('span', 'model-tag', 'foto provisória'));
+      ph.append(monoSvg(), h('span', 'model-tag', 'foto provisória'));
       photo.append(ph);
     }
 

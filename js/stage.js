@@ -18,7 +18,7 @@ function cubicBezier(x1, y1, x2, y2) {
 }
 const growEase = cubicBezier(0.88, 0.08, 0.48, 0.84);
 
-const INK = [26, 20, 12];
+const INK = [79, 37, 12]; // chocolate da logo (--ink)
 const T = { growA: 0.592, growB: 1.488, capB: 0.942, titleA: 0.96, slideA: 1.168, slideB: 1.488, fadeA: 1.232, fadeB: 1.6, done: 1.65, shot: 2.08 };
 
 export function initStage({ reducedMotion, media }) {
@@ -172,7 +172,7 @@ export function initStage({ reducedMotion, media }) {
     // Depois do palco, o nav ganha fundo creme e texto tinta.
     const solid = raw > 0.91 * H + 2;
     nav.classList.toggle('solid', solid);
-    root.style.setProperty('--navc', solid ? 'rgb(26,20,12)' : 'var(--navc-intro)');
+    root.style.setProperty('--navc', solid ? 'rgb(79,37,12)' : 'var(--navc-intro)');
   }
 
   function start() {

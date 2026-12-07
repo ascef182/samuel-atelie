@@ -70,18 +70,18 @@ function buildVela(svg) {
 
   const body = el(svg, 'g', { class: 'pv-body', style: 'transform-origin: 150px 264px' });
   el(body, 'circle', { cx: 150, cy: 66, r: 58, fill: 'url(#pv-glow)' });
-  el(body, 'ellipse', { cx: 150, cy: 264, rx: 80, ry: 8, fill: 'rgba(26,20,12,.16)' });
+  el(body, 'ellipse', { cx: 150, cy: 264, rx: 80, ry: 8, fill: 'rgba(79,37,12,.16)' });
   const jar = el(body, 'rect', { x: 88, y: 98, width: 124, height: 166, rx: 18, 'stroke-width': 1.5 });
   el(body, 'rect', { x: 88, y: 98, width: 124, height: 166, rx: 18, fill: 'url(#pv-glass)' });
   const rim = el(body, 'rect', { x: 92, y: 90, width: 116, height: 13, rx: 5 });
   el(body, 'path', { d: 'M150 90 V76', stroke: '#3a2a1a', 'stroke-width': 2, 'stroke-linecap': 'round' });
   el(body, 'path', { d: 'M150 46c4 9 11 13 11 22a11 11 0 0 1-22 0c0-6 3-9 6-12 0 4 2 7 4 7-1-6-1-11 1-17z', fill: '#f2a93b' });
   el(body, 'path', { d: 'M150 60c2 5 5 7 5 11a5 5 0 0 1-10 0c0-3 2-5 3-6z', fill: '#fff3c4' });
-  el(body, 'rect', { x: 104, y: 148, width: 92, height: 88, rx: 3, fill: '#fbf5ec', stroke: 'rgba(26,20,12,.18)' });
-  const brand = el(body, 'text', { x: 150, y: 164, 'text-anchor': 'middle', 'font-family': 'Inter, sans-serif', 'font-size': 6.5, 'letter-spacing': 1.6, fill: '#8a5a1c' });
+  el(body, 'rect', { x: 104, y: 148, width: 92, height: 88, rx: 3, fill: '#fbf5ec', stroke: 'rgba(79,37,12,.18)' });
+  const brand = el(body, 'text', { x: 150, y: 164, 'text-anchor': 'middle', 'font-family': 'Inter, sans-serif', 'font-size': 6.5, 'letter-spacing': 1.6, fill: '#8f4a16' });
   brand.textContent = 'SAMUEL ATELIÊ';
-  const msg = el(body, 'text', { 'text-anchor': 'middle', 'font-family': 'Fraunces, serif', fill: '#1a140c' });
-  const aroma = el(body, 'text', { x: 150, y: 228, 'text-anchor': 'middle', 'font-family': 'Inter, sans-serif', 'font-size': 7, fill: 'rgba(26,20,12,.6)' });
+  const msg = el(body, 'text', { 'text-anchor': 'middle', 'font-family': 'Cormorant Garamond, Georgia, serif', 'font-weight': 500, fill: '#4f250c' });
+  const aroma = el(body, 'text', { x: 150, y: 228, 'text-anchor': 'middle', 'font-family': 'Inter, sans-serif', 'font-size': 7, fill: 'rgba(79,37,12,.6)' });
 
   return (s) => {
     const c = PREVIEW_COLORS[s.cor] ?? PREVIEW_COLORS['Âmbar'];
@@ -112,7 +112,7 @@ function buildResina(svg, forma) {
   shape(el(defs, 'clipPath', { id: 'pv-clip' }), 12);
 
   const body = el(svg, 'g', { class: 'pv-body', style: 'transform-origin: 150px 150px' });
-  shape(body, 0, { fill: 'rgba(26,20,12,.14)', transform: 'translate(4 8)' });
+  shape(body, 0, { fill: 'rgba(79,37,12,.14)', transform: 'translate(4 8)' });
   const handles = rect ? [el(body, 'rect', { x: 22, y: 126, width: 16, height: 48, rx: 6 }), el(body, 'rect', { x: 262, y: 126, width: 16, height: 48, rx: 6 })] : [];
   const rim = shape(body, 0);
   const resin = shape(body, 12);
@@ -133,7 +133,7 @@ function buildResina(svg, forma) {
     ? el(body, 'rect', { x: 95, y: 124, width: 110, height: 52, rx: 6, fill: '#fbf5ec', 'stroke-width': 2.5 })
     : el(body, 'circle', { cx: 150, cy: 150, r: 46, fill: '#fbf5ec', 'stroke-width': 3 });
   shape(body, 12, { fill: 'url(#pv-shine)', 'pointer-events': 'none' });
-  const msg = el(body, 'text', { 'text-anchor': 'middle', 'font-family': 'Fraunces, serif', fill: '#6b4512' });
+  const msg = el(body, 'text', { 'text-anchor': 'middle', 'font-family': 'Cormorant Garamond, Georgia, serif', 'font-style': 'italic', 'font-weight': 500, fill: '#6b4512' });
 
   return (s) => {
     const c = PREVIEW_COLORS[s.cor] ?? PREVIEW_COLORS['Cristal'];
