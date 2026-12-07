@@ -153,18 +153,22 @@
 <dialog id="personalizar" aria-labelledby="pz-title" data-lenis-prevent>
   <form method="dialog" class="pz">
     <button class="pz-close" type="button" aria-label="Fechar">×</button>
+    <div class="pz-preview">
+      <div class="pz-art"></div>
+      <p class="pz-preview-note">Prévia ilustrativa — cada peça é única.</p>
+    </div>
+    <div class="pz-body">
     <p class="pz-kicker">PERSONALIZAR</p>
     <h2 id="pz-title" class="pz-title"></h2>
     <p class="pz-price"></p>
-    <fieldset><legend>Aroma</legend><div class="pz-opts" data-group="aroma"></div></fieldset>
-    <fieldset><legend>Cor</legend><div class="pz-opts" data-group="cor"></div></fieldset>
-    <fieldset><legend>Tamanho</legend><div class="pz-opts" data-group="tamanho"></div></fieldset>
+    <div class="pz-fields"></div>
     <label class="pz-msg"><span class="pz-msg-label">Mensagem na peça (opcional)</span>
       <textarea name="mensagem" rows="2" maxlength="120"></textarea>
       <span class="pz-count" aria-live="polite">0/120</span>
     </label>
     <a class="pz-send" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>
     <p class="pz-note">O pedido abre no WhatsApp para combinarmos os detalhes e o pagamento.</p>
+    </div>
   </form>
 </dialog>
 

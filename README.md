@@ -16,8 +16,9 @@ Abra http://localhost:4173. Para rodar os testes: `npm test`.
 Quase tudo fica em **`js/data.js`**:
 
 - `SHOP`: número do WhatsApp (pode ser escrito como `+55 (11) 98765-4321`), Instagram (sem @) e prazo de produção. Enquanto o número estiver vazio, o botão de pedido mostra "WhatsApp em breve".
-- `OPTIONS`: aromas, cores e tamanhos que aparecem na personalização.
-- `PRODUCTS`: os modelos. Para pôr foto, salve a imagem em `assets/img/` e use `foto: 'assets/img/nome.jpg'`. `preco: null` mostra "Sob consulta".
+- `OPTIONS`: as opções de personalização de cada tipo de peça (`vela` e `resina`): aroma, cor, flores secas, folha de ouro, tamanho. Cada grupo tem um título (`label`) e as escolhas (`values`).
+- `PREVIEW_COLORS`: o tom que a prévia ilustrativa usa para cada cor. Ao criar uma cor nova em `OPTIONS`, adicione o tom aqui (os testes avisam se faltar).
+- `PRODUCTS`: os modelos. Para pôr foto, salve a imagem em `assets/img/` e use `foto: 'assets/img/nome.jpg'`. `preco: null` mostra "Sob consulta". `tipo: 'vela'` ou `'resina'` escolhe as opções e o desenho da prévia; `tipo: null` abre o pedido só com "Conte o que você imaginou".
 - `MEDIA`: vídeo e fotos da abertura e do painel. Também ficam em `css/site.css` (`--sheet`, `--plate`, `--poster`) e no `<link rel="preload">` do `index.html`.
 
 Os textos estão em `index.html`. As medidas e os tempos da animação seguem `docs/referencia-design.md`.
@@ -27,7 +28,7 @@ Os textos estão em `index.html`. As medidas e os tempos da animação seguem `d
 - [ ] **Vídeo e fotos de verdade.** A mídia atual é a do design original e **mostra "LUMEN & WICK" no rótulo da vela**. Não publicar o site antes de trocá-la.
 - [ ] Número do WhatsApp e Instagram
 - [ ] Fotos, nomes, descrições e preços dos modelos
-- [ ] Aromas, cores e tamanhos reais
+- [ ] Opções reais de vela (aromas, cores, tamanhos) e de resina (cores, flores, folha de ouro, tamanhos)
 - [ ] Prazo de produção
 - [x] Grafia do nome: "Samuel Ateliê"
 - [ ] Texto da "Nossa história". Até ele chegar, "CONHEÇA NOSSA HISTÓRIA" leva ao contato.

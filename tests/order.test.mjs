@@ -18,7 +18,7 @@ test('normalizePhone remove zeros de prefixo', () => {
   assert.equal(normalizePhone('0055 11 98765-4321'), '5511987654321');
 });
 test('buildOrderMessage com e sem mensagem', () => {
-  const base = { produto: 'Vela Âmbar', aroma: 'Baunilha', cor: 'Âmbar', tamanho: 'Média' };
+  const base = { produto: 'Vela Âmbar', escolhas: [['Aroma', 'Baunilha'], ['Cor', 'Âmbar'], ['Tamanho', 'Média']] };
   assert.equal(buildOrderMessage(base),
     'Olá! Quero encomendar uma peça da Samuel Ateliê.\n\nModelo: Vela Âmbar\nAroma: Baunilha\nCor: Âmbar\nTamanho: Média');
   assert.equal(buildOrderMessage({ ...base, mensagem: '  Para você ✨  ' }).split('\n').at(-1), 'Mensagem na peça: "Para você ✨"');
@@ -38,8 +38,12 @@ test('formatPrice com "a partir de"', () => {
   assert.equal(formatPrice(null, { aPartirDe: true }), 'Sob consulta');
 });
 test('buildOrderMessage omite campos vazios', () => {
-  assert.equal(buildOrderMessage({ produto: 'Kit', aroma: 'Lavanda', cor: '', tamanho: 'Média' }),
+  assert.equal(buildOrderMessage({ produto: 'Kit', escolhas: [['Aroma', 'Lavanda'], ['Cor', ''], ['Tamanho', 'Média']] }),
     'Olá! Quero encomendar uma peça da Samuel Ateliê.\n\nModelo: Kit\nAroma: Lavanda\nTamanho: Média');
+});
+test('buildOrderMessage de peça em resina', () => {
+  assert.equal(buildOrderMessage({ produto: 'Bandeja', escolhas: [['Cor da resina', 'Rosé'], ['Folha de ouro', 'Com folha de ouro']], mensagem: 'Ana & Léo' }),
+    'Olá! Quero encomendar uma peça da Samuel Ateliê.\n\nModelo: Bandeja\nCor da resina: Rosé\nFolha de ouro: Com folha de ouro\nMensagem na peça: "Ana & Léo"');
 });
 test('buildOrderMessage de peça não personalizável', () => {
   assert.equal(buildOrderMessage({ produto: 'Peças artesanais', mensagem: ' Um vaso azul ' }),

@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { SHOP, OPTIONS, PRODUCTS, MEDIA } from '../js/data.js';
+import { SHOP, OPTIONS, PRODUCTS, MEDIA, PREVIEW_COLORS } from '../js/data.js';
 
 test('SHOP', () => { assert.equal(SHOP.name, 'Samuel Ateliê'); });
 test('PRODUCTS válidos e com id único', () => {
@@ -12,11 +12,21 @@ test('PRODUCTS válidos e com id único', () => {
     assert.ok(p.foto === null || typeof p.foto === 'string');
     assert.ok(typeof p.cta === 'string' && p.cta.trim(), `cta ${p.id}`);
     assert.equal(typeof p.aPartirDe, 'boolean');
-    assert.equal(typeof p.personalizavel, 'boolean');
+    assert.ok(p.tipo === null || p.tipo in OPTIONS, `tipo ${p.id}`);
   }
 });
-test('OPTIONS não vazias', () => {
-  for (const k of ['aromas', 'cores', 'tamanhos']) assert.ok(OPTIONS[k].length >= 1, k);
+test('OPTIONS por tipo, com grupos válidos', () => {
+  for (const tipo of ['vela', 'resina']) {
+    const keys = new Set();
+    for (const g of OPTIONS[tipo]) {
+      assert.ok(g.key && !keys.has(g.key) && g.label && g.values.length >= 1, `${tipo}.${g.key}`); keys.add(g.key);
+    }
+    assert.ok(keys.has('cor') && keys.has('tamanho'), tipo);
+  }
+});
+test('toda cor tem tom na prévia', () => {
+  for (const tipo in OPTIONS) for (const c of OPTIONS[tipo].find(g => g.key === 'cor').values)
+    assert.match(PREVIEW_COLORS[c] ?? '', /^#[0-9a-f]{6}$/i, c);
 });
 test('MEDIA: um campo por lugar', () => {
   assert.ok(MEDIA.heroVideo === null || /^(https:\/\/|assets\/)/.test(MEDIA.heroVideo));

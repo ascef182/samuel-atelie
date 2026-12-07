@@ -17,17 +17,18 @@ export function normalizePhone(raw) {
   return '';
 }
 
-export function buildOrderMessage({ produto, aroma = '', cor = '', tamanho = '', mensagem = '' }) {
+// escolhas: pares [rótulo, valor] na ordem em que aparecem na personalização.
+export function buildOrderMessage({ produto, escolhas = [], mensagem = '' }) {
   const texto = String(mensagem).trim().slice(0, MAX_MENSAGEM);
-  const escolhas = [['Aroma', aroma], ['Cor', cor], ['Tamanho', tamanho]].filter(([, v]) => v);
+  const feitas = escolhas.filter(([, v]) => v);
 
-  if (!escolhas.length) {
+  if (!feitas.length) {
     // Peça não personalizável: abre a conversa só com o interesse e a ideia da cliente.
     const intro = `Olá! Tenho interesse em: ${produto}.`;
     return texto ? `${intro}\n\nO que imaginei: "${texto}"` : intro;
   }
   const lines = [`Olá! Quero encomendar uma peça da ${SHOP.name}.`, '', `Modelo: ${produto}`,
-    ...escolhas.map(([k, v]) => `${k}: ${v}`)];
+    ...feitas.map(([k, v]) => `${k}: ${v}`)];
   if (texto) lines.push(`Mensagem na peça: "${texto}"`);
   return lines.join('\n');
 }
