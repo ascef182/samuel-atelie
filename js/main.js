@@ -21,12 +21,20 @@ renderModels(document.querySelector('.models-grid'), PRODUCTS, (p, card) => open
 // Rodapé: links somem enquanto os dados não forem preenchidos.
 const whats = document.querySelector('.f-whats'), insta = document.querySelector('.f-insta');
 const whatsUrl = buildWhatsAppUrl(SHOP.whatsapp, `Olá! Vim pelo site da ${SHOP.name}.`);
-if (whatsUrl) whats.href = whatsUrl; else whats.hidden = true;
+if (whatsUrl) {
+  whats.href = whatsUrl;
+  const d = whatsUrl.match(/wa\.me\/55(\d{2})(\d+)/); // número visível: (35) 99125-6609
+  whats.querySelector('.f-val').textContent = d ? `(${d[1]}) ${d[2].slice(0, -4)}-${d[2].slice(-4)}` : 'Conversar';
+} else whats.hidden = true;
 const finalCta = document.querySelector('.tb-whats');
 const finalUrl = buildWhatsAppUrl(SHOP.whatsapp, `Olá! Vim pelo site da ${SHOP.name} e quero criar algo especial.`);
 if (finalUrl) finalCta.href = finalUrl;
 else { finalCta.setAttribute('aria-disabled', 'true'); finalCta.firstChild.textContent = 'WHATSAPP EM BREVE '; }
-if (SHOP.instagram) insta.href = `https://instagram.com/${encodeURIComponent(SHOP.instagram.replace(/^@/, ''))}`; else insta.hidden = true;
+const instaUser = SHOP.instagram.replace(/^@/, '');
+if (instaUser) {
+  insta.href = `https://instagram.com/${encodeURIComponent(instaUser)}`;
+  insta.querySelector('.f-val').textContent = '@' + instaUser;
+} else insta.hidden = true;
 const pending = document.querySelector('.f-pending');
 const faltam = [!whatsUrl && 'WhatsApp', !SHOP.instagram && 'Instagram'].filter(Boolean);
 pending.hidden = !faltam.length;

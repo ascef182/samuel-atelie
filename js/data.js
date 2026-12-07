@@ -3,7 +3,7 @@
 export const SHOP = {
   name: 'Samuel Ateliê',
   whatsapp: '+55 35 99125-6609',
-  instagram: '',  // ex.: 'samuelatelie', sem @ (PROVISÓRIO)
+  instagram: 'samuelatelie', // sem @
   prazo: '',      // ex.: '7 dias úteis' (PROVISÓRIO)
 };
 

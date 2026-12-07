@@ -228,6 +228,10 @@ legend { font-weight: 500; font-size: 12px; letter-spacing: .08em; margin-bottom
 .footer h2 { margin-bottom: 18px; font-weight: 500; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--amber); }
 .f-col a { display: block; width: max-content; padding: 3px 0; font-size: 15px; color: rgb(var(--cream-rgb) / .9); background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s ease; }
 .f-col a + a { margin-top: 6px; }
+.f-contact { display: grid !important; gap: 2px; }
+.f-label { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: rgb(var(--cream-rgb) / .6); }
+.f-val { font-size: 17px; color: var(--cream); }
+.f-contact::after { content: none; }
 .f-col a:hover, .f-col a:focus-visible { background-size: 100% 1px; }
 .footer a[hidden], .f-pending[hidden] { display: none; }
 .f-pending, .f-list li { font-size: 14px; line-height: 1.6; color: rgb(var(--cream-rgb) / .65); }

@@ -34,7 +34,7 @@ Os textos estão em `index.html`. As medidas e os tempos da animação seguem `d
 
 - [ ] **Vídeo e foto da abertura.** Ainda são do design original e **mostram "LUMEN & WICK" no rótulo da vela**. Não publicar o site antes de trocá-los. (O cartão de fotos e o painel já usam as peças e a logo.)
 - [x] Número do WhatsApp
-- [ ] Instagram: o endereço do perfil (`SHOP.instagram` em `js/data.js`, sem @). Hoje o rodapé mostra "Instagram em breve."
+- [x] Instagram (@samuelatelie)
 - [ ] Opções reais de vela (aromas, cores, tamanhos) e de resina (cores, flores, folha de ouro, tamanhos)
 - [ ] Prazo de produção
 - [x] Grafia do nome: "Samuel Ateliê"
