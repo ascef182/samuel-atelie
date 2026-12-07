@@ -1,4 +1,4 @@
-/* Samuel Atelie — mesmo design da referência (docs/reference-lumen-wick.md) com a marca nova. */
+/* Samuel Atelie — mesmo design da referência (docs/referencia-design.md) com a marca nova. */
 
 @font-face { font-family: Inter; src: url(../assets/fonts/inter.woff2) format('woff2'); font-weight: 100 700; font-display: block; }
 @font-face { font-family: 'Libre Caslon Text'; src: url(../assets/fonts/libre-caslon-text.woff2) format('woff2'); font-weight: 400; font-display: block; }
@@ -67,7 +67,7 @@ svg { display: block; }
 .hero-note, .award, .photo-card { z-index: 11; color: #fff; }
 .title-block, .hero-discover, .explore { z-index: 12; }
 .pre .hero-note, .pre .award, .pre .photo-card, .pre .hero-discover { opacity: 0; }
-.pre .title-block { visibility: hidden; }
+body:not(.ready) .title-block { visibility: hidden; }
 
 .hero-note { position: absolute; left: 2.2%; top: 12.9%; }
 .hero-note-top { display: flex; align-items: center; font-weight: 500; font-size: max(11px, calc(13.5 * var(--u))); }
