@@ -1,4 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { SHOP, OPTIONS, PRODUCTS, MEDIA, PREVIEW_COLORS } from '../js/data.js';
 
 test('SHOP', () => { assert.equal(SHOP.name, 'Samuel Ateliê'); });
@@ -9,7 +10,8 @@ test('PRODUCTS válidos e com id único', () => {
     assert.ok(typeof p.id === 'string' && p.id && !ids.has(p.id), `id ${p.id}`); ids.add(p.id);
     assert.ok(typeof p.nome === 'string' && p.nome.trim());
     assert.ok(p.preco === null || (typeof p.preco === 'number' && p.preco >= 0));
-    assert.ok(p.foto === null || typeof p.foto === 'string');
+    assert.ok(p.foto === null || (typeof p.foto === 'string' && existsSync(p.foto)), `foto ${p.id}`);
+    if (p.tipo === 'resina') assert.ok(['redonda', 'retangular'].includes(p.forma), `forma ${p.id}`);
     assert.ok(typeof p.cta === 'string' && p.cta.trim(), `cta ${p.id}`);
     assert.equal(typeof p.aPartirDe, 'boolean');
     assert.ok(p.tipo === null || p.tipo in OPTIONS, `tipo ${p.id}`);

@@ -69,7 +69,7 @@ export function openCustomizer(dialog, product, options, shop, returnFocus) {
     fs.append(h('legend', null, g.label), box);
     return fs;
   }));
-  const draw = personalizavel ? createPreview(dialog.querySelector('.pz-art'), product.tipo) : null;
+  const draw = personalizavel ? createPreview(dialog.querySelector('.pz-art'), product.tipo, product.forma) : null;
 
   const textarea = dialog.querySelector('textarea');
   const count = dialog.querySelector('.pz-count');

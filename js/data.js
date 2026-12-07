@@ -29,19 +29,38 @@ export const PREVIEW_COLORS = {
   'Cristal': '#dfe7e6', 'Rosé': '#e2a9a6', 'Esmeralda': '#2f7a5a', 'Grafite': '#4b4a50',
 };
 
-// foto: caminho como 'assets/img/vela-ambar.jpg' ou null (mostra um bloco provisório).
+// foto: caminho como 'assets/img/nome.jpg' ou null (mostra um bloco provisório).
 // aPartirDe: mostra "A partir de" antes do preço. preco: null mostra "Sob consulta".
 // tipo: 'vela' ou 'resina' (escolhe as opções e o desenho da prévia); null abre o pedido
 // só com o campo "Conte o que você imaginou".
+// forma (só resina): 'redonda' ou 'retangular', o formato do desenho da prévia.
+// PROVISÓRIO: nomes, descrições e preços. Conferir com o ateliê.
+const peca = (id, nome, descricao, extra = {}) => ({
+  id, nome, descricao, preco: null, aPartirDe: false, foto: `assets/img/${id}.jpg`,
+  cta: extra.tipo ? 'PERSONALIZAR →' : 'ENCOMENDAR →', tipo: null, ...extra,
+});
+
 export const PRODUCTS = [
-  { id: 'vela-ambar', nome: 'Vela em vidro âmbar', descricao: 'Um toque de aconchego para transformar o ambiente e acompanhar seus momentos de pausa.',
-    preco: 89, aPartirDe: true, foto: null, cta: 'PERSONALIZAR →', tipo: 'vela' },
-  { id: 'velas-personalizadas', nome: 'Velas personalizadas', descricao: 'Uma mensagem, um nome ou uma ocasião especial. Um presente com a sua identidade.',
-    preco: 109, aPartirDe: true, foto: null, cta: 'PERSONALIZAR →', tipo: 'vela' },
-  { id: 'pecas-artesanais', nome: 'Peças artesanais', descricao: 'Criações feitas à mão para dar personalidade aos seus espaços.',
-    preco: null, aPartirDe: false, foto: null, cta: 'CONHECER PEÇAS →', tipo: 'resina' },
-  { id: 'kits-presente', nome: 'Kits para presentear', descricao: 'Uma combinação especial para surpreender em aniversários, celebrações ou sem precisar de motivo.',
-    preco: 149, aPartirDe: true, foto: null, cta: 'MONTAR MEU PRESENTE →', tipo: 'vela' },
+  peca('quadro-bodas', 'Quadro de bodas', 'Os nomes e a data do casal em uma peça com folhas douradas e pérolas, para guardar para sempre.',
+    { tipo: 'resina', forma: 'redonda' }),
+  peca('bandeja-azul', 'Bandeja com flores e alças douradas', 'Flores naturais em resina azul profunda, com alças douradas. Para servir ou decorar.',
+    { tipo: 'resina', forma: 'retangular' }),
+  peca('tampo-floral', 'Tampo floral', 'Rosas, margaridas e lavanda preservadas em resina, com borda dourada.',
+    { tipo: 'resina', forma: 'redonda' }),
+  peca('porta-doces', 'Porta-doces de três andares', 'Resina branca com veios dourados para a mesa de festas e cafés especiais.',
+    { tipo: 'resina', forma: 'redonda' }),
+  peca('bandeja-toucador', 'Bandeja de toucador', 'Flores em resina cristal para receber perfumes e pequenos cuidados.',
+    { tipo: 'resina', forma: 'redonda' }),
+  peca('kit-lavabo-esmeralda', 'Kit lavabo esmeralda', 'Saboneteira lapidada e bandeja em verde profundo, com detalhe dourado.',
+    { tipo: 'resina', forma: 'retangular' }),
+  peca('arranjo-bom-pastor', 'Arranjo Bom Pastor', 'Imagem pintada em branco e dourado, cercada de flores. Uma peça de fé para o lar.'),
+  peca('vela-sacra', 'Vela decorativa sacra', 'Vela pilar com relevo dourado e pedras brancas.'),
+  peca('tabuleiro-xadrez', 'Tabuleiro de xadrez', 'Tabuleiro e peças em resina, nas cores que você escolher.'),
+  peca('abridores', 'Abridores de garrafa', 'Com flores, folha de ouro ou efeito mármore. Um presente útil e cheio de personalidade.'),
+  peca('vaso-rosto-lotus', 'Vaso rosto e lótus', 'Vaso de rosto sereno com cachepô em flor de lótus, sobre bandeja.'),
+  peca('xicara-bordo', 'Xícara bordô', 'Xícara decorativa com pires de pérolas em tom vinho.'),
+  peca('bomboniere-cristal', 'Bomboniere lapidada', 'Transparente e facetada, para doces, joias ou pequenas lembranças.'),
+  peca('jarra-e-copos', 'Jarra e copos', 'Vidro com aplicações coloridas em tons de azul e verde.'),
 ];
 
 // Fotos e vídeo de cada lugar do site. Para usar uma foto sua, troque o valor por um caminho,

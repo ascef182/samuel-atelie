@@ -100,18 +100,25 @@ function buildVela(svg) {
 const FLOWERS = [[92, 104, '#d6869b'], [206, 96, '#f1e3c6'], [222, 176, '#e8b04a'], [176, 224, '#d6869b'], [100, 210, '#f1e3c6'], [72, 156, '#e8b04a']];
 const FLAKES = [[118, 80], [184, 74], [232, 132], [214, 210], [134, 236], [80, 186], [70, 120], [150, 64], [238, 160], [196, 238], [104, 232], [60, 150], [168, 96], [226, 110]];
 
-function buildResina(svg) {
+function buildResina(svg, forma) {
+  const rect = forma === 'retangular';
   const defs = el(svg, 'defs');
   gradient(defs, 'linearGradient', 'pv-gold', [['0', '#f3d27a'], ['0.5', '#c9962e'], ['1', '#f0c867']], { x1: 0, y1: 0, x2: 1, y2: 1 });
   gradient(defs, 'radialGradient', 'pv-shine', [['0', '#fff', 0.45], ['0.6', '#fff', 0.08], ['1', '#fff', 0]], { cx: 0.35, cy: 0.3, r: 0.8 });
+  // Forma da peça: círculo ou retângulo com cantos arredondados, recuado em "inset".
+  const shape = (parent, inset, attrs) => rect
+    ? el(parent, 'rect', { x: 34 + inset, y: 78 + inset, width: 232 - 2 * inset, height: 144 - 2 * inset, rx: Math.max(14 - inset / 2, 4), ...attrs })
+    : el(parent, 'circle', { cx: 150, cy: 150, r: 122 - inset, ...attrs });
+  shape(el(defs, 'clipPath', { id: 'pv-clip' }), 12);
 
   const body = el(svg, 'g', { class: 'pv-body', style: 'transform-origin: 150px 150px' });
-  el(body, 'circle', { cx: 154, cy: 158, r: 122, fill: 'rgba(26,20,12,.14)' });
-  const rim = el(body, 'circle', { cx: 150, cy: 150, r: 122 });
-  const resin = el(body, 'circle', { cx: 150, cy: 150, r: 109 });
-  el(body, 'circle', { cx: 150, cy: 150, r: 100, fill: 'none', stroke: '#fff', 'stroke-opacity': 0.35, 'stroke-width': 4, 'stroke-dasharray': '0.1 9', 'stroke-linecap': 'round' });
+  shape(body, 0, { fill: 'rgba(26,20,12,.14)', transform: 'translate(4 8)' });
+  const handles = rect ? [el(body, 'rect', { x: 22, y: 126, width: 16, height: 48, rx: 6 }), el(body, 'rect', { x: 262, y: 126, width: 16, height: 48, rx: 6 })] : [];
+  const rim = shape(body, 0);
+  const resin = shape(body, 12);
+  shape(body, 20, { fill: 'none', stroke: '#fff', 'stroke-opacity': 0.35, 'stroke-width': 4, 'stroke-dasharray': '0.1 9', 'stroke-linecap': 'round' });
 
-  const flowers = el(body, 'g');
+  const flowers = el(body, 'g', { 'clip-path': 'url(#pv-clip)' });
   for (const [x, y, color] of FLOWERS) {
     const f = el(flowers, 'g', { transform: `translate(${x} ${y})` });
     el(f, 'ellipse', { cx: -10, cy: 9, rx: 7, ry: 3, fill: '#7d9a62', transform: 'rotate(35 -10 9)' });
@@ -119,33 +126,37 @@ function buildResina(svg) {
     el(f, 'circle', { r: 3.5, fill: '#b5762a' });
   }
 
-  const flakes = el(body, 'g', { fill: 'url(#pv-gold)' });
+  const flakes = el(body, 'g', { fill: 'url(#pv-gold)', 'clip-path': 'url(#pv-clip)' });
   FLAKES.forEach(([x, y], i) => el(flakes, 'path', { d: `M${x} ${y}l${4 + (i % 3)} -2 l2 ${4 + (i % 2) * 2} l-6 2z` }));
 
-  const medal = el(body, 'circle', { cx: 150, cy: 150, r: 46, fill: '#fbf5ec', 'stroke-width': 3 });
-  el(body, 'circle', { cx: 150, cy: 150, r: 109, fill: 'url(#pv-shine)', 'pointer-events': 'none' });
+  const medal = rect
+    ? el(body, 'rect', { x: 95, y: 124, width: 110, height: 52, rx: 6, fill: '#fbf5ec', 'stroke-width': 2.5 })
+    : el(body, 'circle', { cx: 150, cy: 150, r: 46, fill: '#fbf5ec', 'stroke-width': 3 });
+  shape(body, 12, { fill: 'url(#pv-shine)', 'pointer-events': 'none' });
   const msg = el(body, 'text', { 'text-anchor': 'middle', 'font-family': 'Fraunces, serif', fill: '#6b4512' });
 
   return (s) => {
     const c = PREVIEW_COLORS[s.cor] ?? PREVIEW_COLORS['Cristal'];
     const gold = s.dourado === 'Com folha de ouro';
     rim.setAttribute('fill', gold ? 'url(#pv-gold)' : shade(c, -0.22));
+    for (const hd of handles) hd.setAttribute('fill', gold ? 'url(#pv-gold)' : shade(c, -0.4));
     resin.setAttribute('fill', c);
     medal.setAttribute('stroke', gold ? '#c9962e' : shade(c, -0.3));
     flowers.style.display = s.flores === 'Com flores' ? '' : 'none';
     flakes.style.display = gold ? '' : 'none';
     body.style.transform = `scale(${SCALE[s.tamanho] ?? 1})`;
-    const lines = wrapLines(s.mensagem, 11, 3);
-    setLines(msg, lines.length ? lines : ['Seu nome'], 150, 150, [17, 17, 14.5, 12.5][lines.length]);
+    const lines = rect ? wrapLines(s.mensagem, 15, 2) : wrapLines(s.mensagem, 11, 3);
+    const sizes = rect ? [15, 15, 13] : [17, 17, 14.5, 12.5];
+    setLines(msg, lines.length ? lines : ['Seu nome'], 150, 150, sizes[lines.length]);
     msg.setAttribute('opacity', lines.length ? 1 : 0.45);
   };
 }
 
 // Monta o desenho do tipo de peça em container e devolve update(escolhas) para redesenhar.
-export function createPreview(container, tipo) {
+export function createPreview(container, tipo, forma) {
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('viewBox', tipo === 'resina' ? '0 0 300 300' : '45 20 210 260'); // vela: enquadramento mais fechado
   svg.setAttribute('aria-hidden', 'true');
   container.replaceChildren(svg);
-  return tipo === 'resina' ? buildResina(svg) : buildVela(svg);
+  return tipo === 'resina' ? buildResina(svg, forma) : buildVela(svg);
 }
