@@ -1,0 +1,9 @@
+# Só o site vai para a Vercel
+fotos/
+logos/
+tests/
+docs/
+.playwright-mcp/
+.superpowers/
+.impeccable/
+*.md

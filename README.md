@@ -1,46 +1,85 @@
-# Samuel Atelie — site
+<div align="center">
 
-Site de uma página: abertura animada, "O ateliê", vitrine de modelos e pedido personalizado pelo WhatsApp. O site não tem carrinho nem pagamento e não guarda dados de ninguém.
+<img src="assets/favicon.svg" width="72" alt="">
 
-## Ver no computador
+# Samuel Ateliê
 
-```bash
-cd samuel-atelie
-python3 -m http.server 4173
+**Site de um ateliê de velas e peças em resina, feito à mão.**<br>
+O cliente escolhe uma peça, monta a personalização com prévia ao vivo e o pedido chega pronto no WhatsApp.
+
+[**samuel-atelie.vercel.app**](https://samuel-atelie.vercel.app) · HTML, CSS e JavaScript puros · sem build
+
+<br>
+
+<img src="docs/img/essencia.jpg" alt="Seção A essência: a logo do ateliê em destaque, card de texto e foto de uma peça" width="100%">
+
+</div>
+
+## O problema
+
+Os pedidos do ateliê acontecem no WhatsApp, e cada um começa com a mesma troca de mensagens: qual peça, que cor, se leva flores, qual nome vai gravado. O site encurta essa conversa. O cliente monta a peça sozinho e o ateliê recebe uma mensagem já organizada, sem cadastro, carrinho ou pagamento online.
+
+## Destaques
+
+<table>
+<tr>
+<td width="50%"><img src="docs/img/personalizar.jpg" alt="Janela de personalização com a prévia do quadro de bodas"></td>
+<td width="50%"><img src="docs/img/vitrine.jpg" alt="Vitrine com as peças em cartões alinhados"></td>
+</tr>
+<tr>
+<td><b>Prévia ao vivo da personalização.</b> Cor da resina, flores secas, folha de ouro, tamanho e a mensagem gravada redesenham uma ilustração SVG a cada escolha. O texto quebra em linhas e é cortado com "…" para caber na medalha.</td>
+<td><b>Vitrine orientada por dados.</b> As 24 peças vivem em um único arquivo (<code>js/data.js</code>). Cada peça declara seu tipo e formato, e isso decide quais opções e qual desenho aparecem.</td>
+</tr>
+</table>
+
+- **Pedido pronto no WhatsApp.** As escolhas viram uma mensagem legível ("Cor da resina: Âmbar", "Folha de ouro: Com folha de ouro"…) e um link `wa.me`. Nada é guardado no site.
+- **Abertura guiada pela rolagem.** Um palco fixo anima título, cartões e painel conforme o scroll, com uma unidade de escala própria (`--u`) que mantém as proporções do layout em qualquer tela. Com `prefers-reduced-motion`, a animação é pulada.
+- **Identidade tirada da logo.** A paleta foi medida nos pixels da logo original. O monograma "S" foi vetorizado como um traço caligráfico de espessura variável (spline Catmull-Rom com perfil de largura), gerado por [`logos/make_monogram.py`](logos/make_monogram.py), e vira o favicon e o ícone do menu.
+- **Seguro por padrão.** Todo texto digitado pelo cliente entra na página por `textContent`, nunca como HTML. A única dependência externa (Lenis, rolagem suave) é carregada com Subresource Integrity.
+- **Acessível.** Diálogo nativo `<dialog>`, estados `:focus-visible`, contraste conferido nos textos e `aria-live` no contador de caracteres.
+
+<table>
+<tr>
+<td width="30%"><img src="docs/img/celular.jpg" alt="Vitrine no celular, em duas colunas"></td>
+<td width="70%"><img src="docs/img/rodape.jpg" alt="Rodapé com contatos, cuidados com velas e a logo em vetor"></td>
+</tr>
+</table>
+
+## Stack e decisões
+
+| | |
+|---|---|
+| **Front-end** | HTML, CSS e ES modules, sem framework e sem etapa de build. Para uma página com um catálogo pequeno, isso basta, e os dados ficam editáveis por qualquer pessoa. |
+| **Rolagem** | [Lenis](https://github.com/darkroomengineering/lenis) para a rolagem suave do palco animado. |
+| **Tipografia** | Cormorant Garamond (a mais próxima do "SAMUEL" da logo) e Inter, hospedadas no próprio site. |
+| **Testes** | `node:test`, sem dependências: dados do catálogo, mensagem e link do WhatsApp, quebra de texto da prévia e frases obrigatórias da copy aprovada. |
+| **Deploy** | Vercel, como site estático. |
+
+## Estrutura
+
+```
+index.html          página única: abertura, A essência, vitrine, personalização, rodapé
+css/site.css        tokens da marca e estilos
+js/data.js          tudo o que o ateliê edita: contatos, peças, opções, mídias
+js/stage.js         abertura animada guiada pela rolagem
+js/catalog.js       cartões da vitrine e diálogo de personalização
+js/preview.js       ilustração SVG da prévia
+js/order.js         mensagem do pedido e link do WhatsApp
+tests/              testes com node:test
+logos/              gerador do monograma em vetor
 ```
 
-Abra http://localhost:4173. Para rodar os testes: `npm test`.
+## Rodar localmente
 
-## Como editar
+```bash
+python3 -m http.server 4173   # abre em http://localhost:4173
+npm test                      # 21 testes, sem instalar nada
+```
 
-Quase tudo fica em **`js/data.js`**:
+O guia para o ateliê editar peças, preços e contatos está em [`docs/como-editar.md`](docs/como-editar.md).
 
-- `SHOP`: número do WhatsApp (pode ser escrito como `+55 (11) 98765-4321`), Instagram (sem @) e prazo de produção. Enquanto o número estiver vazio, o botão de pedido mostra "WhatsApp em breve".
-- `OPTIONS`: as opções de personalização de cada tipo de peça (`vela` e `resina`): aroma, cor, flores secas, folha de ouro, tamanho. Cada grupo tem um título (`label`) e as escolhas (`values`).
-- `PREVIEW_COLORS`: o tom que a prévia ilustrativa usa para cada cor. Ao criar uma cor nova em `OPTIONS`, adicione o tom aqui (os testes avisam se faltar).
-- `PRODUCTS`: os modelos. Para pôr foto, salve a imagem em `assets/img/` e use `foto: 'assets/img/nome.jpg'`. `preco: null` mostra "Sob consulta". `tipo: 'vela'` ou `'resina'` escolhe as opções e o desenho da prévia; `tipo: null` abre o pedido só com "Conte o que você imaginou".
-- `MEDIA`: vídeo e fotos da abertura e do painel. Também ficam em `css/site.css` (`--sheet`, `--plate`, `--poster`) e no `<link rel="preload">` do `index.html`.
+---
 
-Os textos estão em `index.html`. As medidas e os tempos da animação seguem `docs/referencia-design.md`.
-
-## Identidade (tirada da logo)
-
-- **Cores** (variáveis no topo de `css/site.css`): nude `#eacbaf` e `#f2dfcc` (fundo), chocolate `#4f250c` (letras), cobre `#8f4a16` (detalhes em texto), dourado `#f0ab6f` (brilho sobre fundo escuro), cacau `#2a1408` e `#3a1d0c` (seções escuras).
-- **Fontes:** Cormorant Garamond (nome e títulos, a mais próxima do "SAMUEL" da logo) e Inter (textos). Os títulos grandes animados ("A ESSÊNCIA", "FEITOS PARA VOCÊ") seguem em Inter.
-- **Logo em vetor:** `assets/logo/monograma.svg` (o "S" com a gota) e os símbolos `#mono`, `#wordmark` e `#fita` no início do `index.html`. O monograma é gerado por `logos/make_monogram.py`. A arte original fica em `assets/logo/logo-original.jpg` e aparece no painel "A essência".
-- **Favicon:** `assets/favicon.svg` (monograma chocolate sobre nude).
-
-## Pendências
-
-- [ ] **Vídeo e foto da abertura.** Ainda são do design original e **mostram "LUMEN & WICK" no rótulo da vela**. Não publicar o site antes de trocá-los. (O cartão de fotos e o painel já usam as peças e a logo.)
-- [x] Número do WhatsApp
-- [x] Instagram (@samuelatelie)
-- [ ] Opções reais de vela (aromas, cores, tamanhos) e de resina (cores, flores, folha de ouro, tamanhos)
-- [ ] Prazo de produção
-- [x] Grafia do nome: "Samuel Ateliê"
-- [ ] Texto da "Nossa história". Até ele chegar, "CONHEÇA NOSSA HISTÓRIA" leva ao contato.
-- [x] Fotos dos modelos com direção de arte padronizada (`assets/img/`, 720×900, geradas a partir de `fotos/`)
-- [ ] Conferir se cada foto padronizada mostra a peça exatamente como ela é
-- [ ] Conferir nomes e descrições das 24 peças e definir os preços (hoje todas "Sob consulta")
-- [ ] Fotos de velas (o catálogo atual não tem velas personalizáveis, só a vela sacra)
-- [ ] Peças com epóxi: se a resina fica perto da chama, confirmar com o fornecedor que é segura para isso. Resina comum pode amolecer, soltar fumaça ou pegar fogo.
+<div align="center">
+Site por <a href="https://caza-tech.com">Cazatech</a>
+</div>
