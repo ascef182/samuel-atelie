@@ -26,8 +26,8 @@ Os textos estão em `index.html`. As medidas e os tempos da animação seguem `d
 ## Identidade (tirada da logo)
 
 - **Cores** (variáveis no topo de `css/site.css`): nude `#eacbaf` e `#f2dfcc` (fundo), chocolate `#4f250c` (letras), cobre `#8f4a16` (detalhes em texto), dourado `#f0ab6f` (brilho sobre fundo escuro), cacau `#2a1408` e `#3a1d0c` (seções escuras).
-- **Fontes:** Cormorant Garamond (nome e títulos, a mais próxima do "SAMUEL" da logo) e Inter (textos). Os títulos grandes animados ("O ATELIÊ", "FEITOS PARA VOCÊ") seguem em Inter.
-- **Logo em vetor:** `assets/logo/monograma.svg` (o "S" com a gota) e os símbolos `#mono`, `#wordmark` e `#fita` no início do `index.html`. O monograma é gerado por `logos/make_monogram.py`. A arte original fica em `assets/logo/logo-original.jpg` e aparece no painel "O ateliê".
+- **Fontes:** Cormorant Garamond (nome e títulos, a mais próxima do "SAMUEL" da logo) e Inter (textos). Os títulos grandes animados ("A ESSÊNCIA", "FEITOS PARA VOCÊ") seguem em Inter.
+- **Logo em vetor:** `assets/logo/monograma.svg` (o "S" com a gota) e os símbolos `#mono`, `#wordmark` e `#fita` no início do `index.html`. O monograma é gerado por `logos/make_monogram.py`. A arte original fica em `assets/logo/logo-original.jpg` e aparece no painel "A essência".
 - **Favicon:** `assets/favicon.svg` (monograma chocolate sobre nude).
 
 ## Pendências
